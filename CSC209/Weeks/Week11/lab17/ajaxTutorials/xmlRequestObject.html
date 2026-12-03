@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Steps:
+        // Create an XMLHttpRequest object
+        const xhttp = new XMLHttpRequest();
+
+        // Define a callback function
+        xhttp.onload = function() {
+        // Here you can use the Data
+        }
+
+        // Send a request
+        xhttp.open("GET", "ajax_info.txt");
+        xhttp.send();
+
+
+        
+        // Multiple callback functions
+        loadDoc("url-1", myFunction1);
+
+        loadDoc("url-2", myFunction2);
+
+        function loadDoc(url, cFunction) {
+        const xhttp = new XMLHttpRequest();
+        xhttp.onload = function() {cFunction(this);}
+        xhttp.open("GET", url);
+        xhttp.send();
+        }
+
+        function myFunction1(xhttp) {
+        // action goes here
+        }
+        function myFunction2(xhttp) {
+        // action goes here
+        }
+    </script>
+</body>
+</html>
