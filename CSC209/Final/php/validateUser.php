@@ -1,12 +1,17 @@
 <?php
+    // This functions intakes a JSON of username and password information and checks a given username and password against previous data.
     function validateUser($users, $username, $password) {
+        session_start();
+
+        $_SESSION["username"] = $username;
+
         foreach ($users as $i => $user) {
             if ($user['username'] === $username && $user['password'] === $password) {
 
                 if ($user['username'] === 'admin') {
-                    header('Location: ./Admin/admin.html.php'); // send admin to the admin page
+                    header('Location: ../admin/admin.html.php'); // send admin to the admin page
                 } else {
-                    header('Location: ./User/' . $username . '/user.html.php');
+                    header('Location: ./main.html.php');
                 }
                 exit;
             }
