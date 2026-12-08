@@ -9,7 +9,14 @@
 <body>
 
     <h1>Login</h1>
-    <form action="authenticate.php" method="post">
+
+    <!-- if previous bad login attempt detected show error message -->
+    <?php if (isset($_GET['error'])): ?>
+        <p style="color: red;">Invalid username or password. Please try again.</p>
+    <?php endif; ?>
+
+    <!-- login form -->
+    <form action="./php/authenticate.php" method="post">
         <label for="username">Username:</label>
         <input type="text" name="username" required><br><br>
         <label for="password">Password:</label>
@@ -18,11 +25,7 @@
     </form>
 
     <a href="./register.html.php">No account? Register here.</a>
-    
+    <a href="./entry.html">Back to main page</a>
+
 </body>
-<script>
-    // sources: 
-    // PHP login form: https://www.w3schools.com/howto/howto_css_login_form.asp, https://codefinity.com/courses/v2/b3dbefba-cce2-49f0-b83c-457d299b2ab0/2c0ba2ff-7c20-4d93-9299-cad34ffee153/bb31e2b8-8861-4000-8ce6-571454cba6af, https://towardsdev.com/creating-a-php-mysql-login-page-ca8b157dc768
-    // 
-</script>
 </html>

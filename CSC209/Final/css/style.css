@@ -16,3 +16,47 @@ body {
 .login-button {
     color:black;
 }
+
+/* GRID STYLING */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.grid-item {
+    aspect-ratio: 1 / 1;
+    border: 1px solid #d8d8d8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    border-radius: 8px;
+}
+
+.grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.new-drawing-btn {
+    text-decoration: none;
+    font-size: 4rem;
+    color: #6f6f6f;
+}
+
+.new-drawing-btn:hover {
+    color: #333;
+    background-color: #f0f0f0;
+}
+
+/* CANVAS STYLING */
+
+#drawingCanvas {
+    /* border: 2px solid #d4d4d4; */
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 37px 6px rgba(138, 138, 153, 0.45);
+}

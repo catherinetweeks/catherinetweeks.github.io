@@ -1,1 +1,14 @@
-[{"username":"admin","password":"ADMIN"},{"username":"catherine","password":"weeks"}]
+[
+    {
+        "username": "admin",
+        "password": "ADMIN"
+    },
+    {
+        "username": "catherine",
+        "password": "weeks"
+    },
+    {
+        "username": "a",
+        "password": "a"
+    }
+]
