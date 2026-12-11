@@ -1,5 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Barriecito&family=Google+Sans+Flex:opsz,wght@1..144,1..1000&display=swap');
+
+/* BASIC STYLING */
 body {
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family:'Google Sans Flex', sans-serif;
+    /* font-weight: 500; */
+    background-image: url("../images/paper.jpeg");
+    background-size: 100%;
+    color: #252525;
+    font-weight: 300;
+}
+
+h1 {
+    font-family:'Barriecito', sans-serif;
+    font-size: 5vw;
 }
 
 .main-container {
@@ -9,15 +22,80 @@ body {
     align-items: center;
 }
 
+a {
+    text-decoration: none;
+    color:#9b9b9b;
+}
+
+a:hover {
+    color:#6f6f6f;
+}
+
+/* ENTRY PAGE SPECIFIC STYLING */
+.entry-title {
+    font-size: 8vw;
+    font-weight: 400;
+}
+
+.entry-subtitle {
+    font-weight: 300;
+    color: rgb(61, 61, 61);
+    text-align: center;
+    font-size: 1.5vw;
+}
+
 .button-container {
+    display: flex;
     flex-direction: row;
+    gap: 40px;
+    padding-top: 40px;
 }
 
-.login-button {
-    color:black;
+.login-btn {
+  display: inline-block;
+  padding: 16px 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 25px;
+  font-weight: 400;
+  text-decoration: none;
+  color: #000000;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: none;
+  margin-bottom: 30px;
 }
 
-/* GRID STYLING */
+.login-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 
+    0 6px 16px rgba(0, 0, 0, 0.06),
+    0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.hero-image {
+    max-width: 80vw;
+    padding-top: 4vw;
+}
+
+/* STYLING FOR LOGIN PAGE */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 24px;
+}
+
+input[type="text"], input[type="password"] {
+  width: 200px;
+  height: 30px;
+  padding: 10px 10px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+/* MAIN PAGE: GRID STYLING */
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -59,4 +137,45 @@ body {
     background: #fff;
     border-radius: 8px;
     box-shadow: 0 0 37px 6px rgba(138, 138, 153, 0.45);
+}
+
+/* TABLE STYLE */
+
+table {
+    width: 90%;
+    margin: auto;
+    border-collapse: collapse;
+    background-color: white;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 16px 20px;
+    text-align: left;
+}
+
+th {
+    background-color: #c8c8c8;
+    color: white;
+    font-weight: 600;
+}
+
+td {
+    border-bottom: 1px solid #eee;
+}
+
+tr:nth-child(even) {
+    background-color: #f7f9fc;
+}
+
+th {
+
+    cursor: pointer;
+
+}
+
+th:hover {
+
+    background-color: #9b9b9b;
+
 }

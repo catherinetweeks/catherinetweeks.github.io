@@ -7,16 +7,20 @@
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-    <h1>Register</h1>
-    <form action="./php/createUser.php" method="post">
-        <label for="username">Username:</label>
-        <input type="text" name="username" required><br><br>
-        <label for="password">Password:</label>
-        <input type="password" name="password" required><br><br>
-        <input type="submit" value="Register">
-    </form>
+    <div class="main-container">
+        <div class="login-form">
+            <h1>Register</h1>
+            <form action="./php/createUser.php" method="post">
+                <label for="username">Username:</label>
+                <input type="text" name="username" required><br><br>
+                <label for="password">Password:</label>
+                <input type="password" name="password" required><br><br>
+                <input type="submit" value="Register" class="login-btn">
+            </form>
+        </div>
 
-    <a href="./login.html.php">Already have an account? Log in here.</a>
-    <a href="./entry.html">Back to main page</a>
+            <p>Already have an account? <a href="./login.html.php">Log in here.</a></p>
+            <a href="./entry.html">Back to main page</a>
+    </div>
 </body>
 </html>

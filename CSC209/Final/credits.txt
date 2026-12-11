@@ -8,3 +8,5 @@
     https://dev.to/javascriptacademy/create-a-drawing-app-using-javascript-and-canvas-2an1
     https://www.w3schools.com/php/func_array_reverse.asp
     https://html-css-js.com/css/generator/box-shadow/
+    https://stackoverflow.com/questions/67381704/how-to-save-canvas-image-to-server-with-javascript-and-php
+    

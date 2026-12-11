@@ -19,7 +19,7 @@
         if (!is_dir($userFolder)) {
             mkdir($userFolder, 0777, true);
         }
-
+        // give a unique name to the file using current time 
         $fileName = $userFolder . "/drawing_" . time() . ".png";
         file_put_contents($fileName, $decodedImage);
 
