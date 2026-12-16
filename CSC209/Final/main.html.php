@@ -32,12 +32,12 @@
         <!-- First item: Plus sign button to start a new drawing -->
         <a href="./draw.html.php" class="grid-item new-drawing-btn" title="New Drawing">+</a>
 
-        <!-- Loop through user's saved PNGs -->
+        <!-- loop through saved drawings -->
         <?php
             $files = array_reverse(glob("./users/$username/*.png"));
 
             foreach ($files as $file):
-                // Get just the file name (e.g., "drawing1.png")
+                // get just filename
                 $filename = basename($file);
         ?>
             <div class="grid-item" onclick="openModal('<?= $file ?>', '<?= $filename ?>')">
@@ -49,18 +49,23 @@
     <!-- Modal Window -->
     <dialog id="drawingModal">
         <div class="modal-content">
-            <img id="modalImage" src="" alt="Full size drawing">
-            
-            <div class="modal-actions">
-                <!-- Close Button -->
-                <button type="button" onclick="closeModal()">Close</button>
 
-                <!-- Delete Form -->
-                <form action="./php/delete.php" method="POST" onsubmit="return confirm('Are you sure you want to delete this drawing?');">
-                    <input type="hidden" name="filename" id="deleteFilename" value="">
-                    <button type="submit" class="delete-btn">Delete</button>
-                </form>
-            </div>
+            <!-- close button -->
+            <button type="button" class="close-btn" onclick="closeModal()">
+                &times;
+            </button>
+
+            <!-- drawing -->
+            <img id="modalImage" src="" alt="Full size drawing">
+
+            <!-- delete -->
+            <form action="./php/delete.php" method="POST">
+
+                <input type="hidden" name="filename" id="deleteFilename" value="">
+
+                <button type="submit" class="delete-btn">Delete</button>
+            </form>
+
         </div>
     </dialog>
 
@@ -70,16 +75,15 @@
         const deleteInput = document.getElementById('deleteFilename');
 
         function openModal(filePath, fileName) {
-            modalImg.src = filePath;       // Set the image preview
-            deleteInput.value = fileName;  // Put the filename into the hidden form input
-            modal.showModal();             // Built-in browser function to open <dialog>
+            modalImg.src = filePath;
+            deleteInput.value = fileName;
+            modal.showModal();
         }
 
         function closeModal() {
-            modal.close();                 // Built-in browser function to close <dialog>
+            modal.close(); 
         }
 
-        // Optional: Close modal if user clicks the dark backdrop outside the box
         modal.addEventListener('click', (event) => {
             if (event.target === modal) {
                 closeModal();

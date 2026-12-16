@@ -1,30 +1,30 @@
 <?php
     session_start();
 
+    // make sure the user is logged in
     if (!isset($_SESSION['username'])) {
         echo "Error: Not logged in.";
         exit;
     }
 
     $username = $_SESSION['username'];
-    $data = json_decode(file_get_contents('php://input'), true);
-    $imageData = $data['image'] ?? '';
+    $imageData = $_POST['image'];
 
-    if ($imageData) {
-        $imageData = str_replace('data:image/png;base64,', '', $imageData);
-        $imageData = str_replace(' ', '+', $imageData);
-        $decodedImage = base64_decode($imageData);
+    // get only actual image, no extra data
+    $imageData = str_replace('data:image/png;base64,', '', $imageData);
 
-        $userFolder = "../users/" . $username;
-        if (!is_dir($userFolder)) {
-            mkdir($userFolder, 0777, true);
-        }
-        // give a unique name to the file using current time 
-        $fileName = $userFolder . "/drawing_" . time() . ".png";
-        file_put_contents($fileName, $decodedImage);
+    // decode the image data so PHP can save it as a real image file
+    $imageData = base64_decode($imageData);
+    $userFolder = "../users/" . $username;
 
-        echo "Drawing saved!";
-    } else {
-        echo "Error: No image data received.";
-    }
+    // give the drawing a unique filename based on time being saved
+    $fileName = $userFolder . "/drawing_" . time() . ".png";
+
+    // save the image inside the user's folder
+    file_put_contents($fileName, $imageData);
+
+    // return the user to the gallery
+    header("Location: ../main.html.php");
+    exit;
+
 ?>

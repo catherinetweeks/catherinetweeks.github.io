@@ -29,6 +29,8 @@
         $_SESSION["username"] = $username;
         header('Location: ../main.html.php?success=loginSuccess');
     } else {
-        echo "<p>This username is already taken. <a href='../register.html.php'>Try again</a></p>";
+        // if username already exists redirect with error
+        header('Location: ../register.html.php?error=loginError');
+    exit;
     }
 ?>

@@ -27,8 +27,5 @@
             <p>No account? <a href="./register.html.php">Register here.</a></p>
             <a href="./entry.html">Back to main page</a>
     </div>
-
-
-
 </body>
 </html>

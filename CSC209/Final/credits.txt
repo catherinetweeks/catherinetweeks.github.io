@@ -9,4 +9,5 @@
     https://www.w3schools.com/php/func_array_reverse.asp
     https://html-css-js.com/css/generator/box-shadow/
     https://stackoverflow.com/questions/67381704/how-to-save-canvas-image-to-server-with-javascript-and-php
-    
+    https://www.w3schools.com/jsref/met_dialog_showmodal.asp
+    // Source for session end/logout code: https://codefinity.com/courses/v2/b3dbefba-cce2-49f0-b83c-457d299b2ab0/2c0ba2ff-7c20-4d93-9299-cad34ffee153/bb31e2b8-8861-4000-8ce6-571454cba6af

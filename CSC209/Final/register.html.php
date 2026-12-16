@@ -10,6 +10,9 @@
     <div class="main-container">
         <div class="login-form">
             <h1>Register</h1>
+            <?php if (isset($_GET['error'])): ?>
+                <p style="color: red;">Username already chosen. Please try again.</p>
+            <?php endif; ?>
             <form action="./php/createUser.php" method="post">
                 <label for="username">Username:</label>
                 <input type="text" name="username" required><br><br>

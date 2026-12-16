@@ -44,15 +44,11 @@
 </head>
 <body>
     <h1>Welcome, Admin</h1>
-
     <p>Below you can find data on current users.</p>
-
     <a href="../logout.html.php">Logout</a>
 
     <?php
         $usernamesArray = json_decode(file_get_contents($FILENAME), true);
-
-
         function getTable($usernamesArray) {
             echo "<table id='usersTable'> 
                     <tr>
@@ -69,7 +65,6 @@
             
             echo "</table>";
         }
-
         getTable($usernamesArray);
 
     ?>

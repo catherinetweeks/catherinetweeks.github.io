@@ -15,16 +15,26 @@
             exit;
         }
     ?>
-    <h3>New Drawing</h3>
 
-    <canvas id="drawingCanvas" width="800" height="600" style="cursor: crosshair;"></canvas>
-    <br><br>
+    <div class="main-container">
 
-    <button id="clearBtn">Clear</button>
-    <button id="saveBtn">Save Drawing</button>
-    <a href="./main.html.php">Back to Gallery</a>
+        <h1>New Drawing</h1>
 
-    <script src="./js/draw.js"></script>
+        <canvas id="drawingCanvas" width="800" height="500" style="cursor: crosshair;"></canvas>
+        <br><br>
+
+        <div class="canvas-button-container">
+            <button id="clearBtn" class="canvas-btn">Clear</button>
+            <button id="saveBtn" class="canvas-btn">Save Drawing</button>
+        </div>
+        <!-- form that sends the drawing to PHP -->
+        <form id="saveForm" action="./php/saveDrawing.php" method="POST">
+            <input type="hidden" name="image" id="imageInput">
+        </form>
+
+        <script src="./js/draw.js"></script>
+        <a href="./main.html.php">Back to Gallery</a>
+    </div>
     
 </body>
 </html>

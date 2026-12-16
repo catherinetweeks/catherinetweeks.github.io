@@ -31,17 +31,16 @@ document.getElementById('clearBtn').addEventListener('click', () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 });
 
-// save drawing to user file
+// save drawing to user folder
 document.getElementById('saveBtn').addEventListener('click', () => {
+
+    // convert the canvas drawing into a PNG image
     const imageData = canvas.toDataURL('image/png');
 
-    fetch('./php/saveDrawing.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ image: imageData })
-    })
-    .then(response => response.text())
-    .then(result => {
-        window.location.href = './main.html.php'; // Return to gallery after saving
-    });
+    // put the image data into our hidden form input
+    document.getElementById('imageInput').value = imageData;
+    
+    // submit the form to our PHP file
+    document.getElementById('saveForm').submit();
+
 });

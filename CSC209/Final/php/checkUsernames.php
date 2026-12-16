@@ -3,11 +3,11 @@
     function checkUsernames($users, $username) {
         foreach ($users as $user) {
             if ($user['username'] === $username) {
-                // error_log("NAME IS NOT UNIQUE");
+                // name is not unique: return false
                 return false;
             }
         }
-        // error_log("NAME IS UNIQUE");
+        // name is unique: return true
         return true;
     }
 ?>

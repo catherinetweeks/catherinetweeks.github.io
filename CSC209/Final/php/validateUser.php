@@ -1,5 +1,5 @@
 <?php
-    // This functions intakes a JSON of username and password information and checks a given username and password against previous data.
+    // this functions intakes a JSON of username and password information and checks a given username and password against previous data.
     function validateUser($users, $username, $password) {
         session_start();
 
