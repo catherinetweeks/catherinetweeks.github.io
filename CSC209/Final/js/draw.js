@@ -1,6 +1,7 @@
 const canvas = document.getElementById('drawingCanvas');
 const ctx = canvas.getContext('2d');
 
+// brush stroke features
 ctx.strokeStyle = '#000000';
 ctx.lineWidth = 4;
 ctx.lineCap = 'round';
@@ -33,13 +34,10 @@ document.getElementById('clearBtn').addEventListener('click', () => {
 
 // save drawing to user folder
 document.getElementById('saveBtn').addEventListener('click', () => {
-
     // convert the canvas drawing into a PNG image
     const imageData = canvas.toDataURL('image/png');
-
     // put the image data into our hidden form input
     document.getElementById('imageInput').value = imageData;
-    
     // submit the form to our PHP file
     document.getElementById('saveForm').submit();
 

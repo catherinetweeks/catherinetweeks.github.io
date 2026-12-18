@@ -9,7 +9,9 @@
 <body>
     <div class="main-container">
         <div class="login-form">
+
             <h1>Login</h1>
+
             <!-- if previous bad login attempt detected show error message -->
             <?php if (isset($_GET['error'])): ?>
                 <p style="color: red;">Invalid username or password. Please try again.</p>
@@ -24,6 +26,7 @@
                 <input type="submit" value="Login" class="login-btn">
             </form>
         </div>
+        
             <p>No account? <a href="./register.html.php">Register here.</a></p>
             <a href="./entry.html">Back to main page</a>
     </div>

@@ -1,5 +1,6 @@
 <?php
-    include "checkUsernames.php";
+    // This code creates a new user based on a username and password passed into it.
+    include "./functions/checkUsernames.php";
     session_start();
 
     // get username and password
@@ -17,9 +18,9 @@
             "username" => $username,
             "password" => $password
         ];
-        file_put_contents($filePath, json_encode($users, JSON_PRETTY_PRINT));
+        file_put_contents($filePath, json_encode($users, JSON_PRETTY_PRINT)); // json pretty print: json entries are more legible
 
-        // create the user's personal folder inside users
+        // create the user's personal folder inside users folder
         $userFolder = "../users/" . $username;
         if (!is_dir($userFolder)) {
             mkdir($userFolder);

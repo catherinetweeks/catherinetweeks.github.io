@@ -1,5 +1,5 @@
 <?php
-    // returns true if username is unique, false if taken
+    // this function returns true if username is unique, false if taken. it takes in a list of users and a username.
     function checkUsernames($users, $username) {
         foreach ($users as $user) {
             if ($user['username'] === $username) {

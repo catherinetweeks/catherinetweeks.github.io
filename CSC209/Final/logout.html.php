@@ -10,6 +10,7 @@
     <h1>You have been logged out.</h1>
     <a href="./login.html.php">Log in again</a>
     <?php
+        // delete all session variables when user logs out
         session_start();
         $_SESSION = [];
         session_destroy();

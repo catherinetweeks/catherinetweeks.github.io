@@ -17,22 +17,21 @@
 </head>
 <body>
 
+    <!-- if user just logged in for the first time after registering, how confirmation message-->
     <?php if (isset($_GET['success'])): ?>
         <p>You've successfully been registered!</p>
     <?php endif; ?>
 
-    <?php if (isset($_GET['deleted'])): ?>
-        <p>Drawing deleted.</p>
-    <?php endif; ?>
-
+    <!-- welcome message and logout button -->
     <h1>Hello, <?php echo htmlspecialchars(ucfirst($username)); ?></h1>
     <a href="./logout.html.php">Logout</a>
 
+    <!-- user's gallery -->
     <div class="gallery-grid">
-        <!-- First item: Plus sign button to start a new drawing -->
+        <!-- first item in the grid is a button to make a new drawing -->
         <a href="./draw.html.php" class="grid-item new-drawing-btn" title="New Drawing">+</a>
 
-        <!-- loop through saved drawings -->
+        <!-- loop through saved drawings and display them -->
         <?php
             $files = array_reverse(glob("./users/$username/*.png"));
 
@@ -41,12 +40,12 @@
                 $filename = basename($file);
         ?>
             <div class="grid-item" onclick="openModal('<?= $file ?>', '<?= $filename ?>')">
-                <img src="<?= $file ?>" alt="Saved drawing">
+                <img src="<?= $file ?>" alt="Drawing">
             </div>
         <?php endforeach; ?>
     </div>
 
-    <!-- Modal Window -->
+    <!-- modal window -->
     <dialog id="drawingModal">
         <div class="modal-content">
 
