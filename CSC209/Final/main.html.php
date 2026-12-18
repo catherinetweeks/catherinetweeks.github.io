@@ -54,7 +54,7 @@
                 &times;
             </button>
 
-            <!-- drawing -->
+            <!-- drawing (src is set to the filepath when javascript is called) -->
             <img id="modalImage" src="" alt="Full size drawing">
 
             <!-- delete -->
@@ -73,6 +73,7 @@
         const modalImg = document.getElementById('modalImage');
         const deleteInput = document.getElementById('deleteFilename');
 
+        // function to open modal
         function openModal(filePath, fileName) {
             modalImg.src = filePath;
             deleteInput.value = fileName;
