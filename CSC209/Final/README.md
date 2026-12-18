@@ -17,3 +17,33 @@ Draw Online! Is a web app that allows you to create and save drawings on your ow
 ## How to Set Up Draw Online! Locally
 1. To set up this web application locally, firstly MAMP must be installed and the project folder must be put into the htdocs folder within your local MAMP folder. 
 2. Open your browser and enter this link: http://localhost:8888/catherinetweeks.github.io/CSC209/Final/entry.html
+
+## File Organization
+Made with the help of this [website!](https://utilitycove.com/tools/folder-structure-generator)
+```
+📂 Final
+├── 📁 admin
+|   ├── 📄 admin.html.php
+├── 📁 css
+|   ├── 📄 style.css
+├── 📁 images
+|   ├── 📄 paper.jpeg      ← background texture for entire website
+├── 📁 js
+|   ├── 📄 draw.js         ← javascript code that allows user to draw on canvas
+│   ├── 📂 php
+│   │   ├── 📂 functions   ← files containing single php functions
+│   │   │   ├── 📄 checkUsername.php
+│   │   │   └── 📄 validateUser.php
+│   │   ├── 📄 authenticateUser.php
+│   │   ├── 📄 createUser.php
+│   │   ├── 📄 delete.php
+│   │   └── 📄 saveDrawing.php
+├── 📄 about.html
+├── 📄 draw.html.php       ← drawing page
+├── 📄 entry.html          ← starting page
+├── 📄 login.html.php
+├── 📄 logout.html.php
+├── 📄 main.html.php       ← user's main page that displays their gallery
+├── 📄 README.md           ← this file!
+└── 📄 register.html.php
+```
