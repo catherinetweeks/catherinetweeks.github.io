@@ -12,7 +12,7 @@ if (isset($_SESSION['username']) && $_SERVER['REQUEST_METHOD'] === 'POST' && iss
     if (file_exists($filepath)) {
         unlink($filepath);
     }
-// }
+}
 
 // send the user back to the gallery
 header('Location: ' . $_SERVER['HTTP_REFERER']);
