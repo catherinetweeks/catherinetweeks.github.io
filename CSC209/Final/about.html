@@ -35,6 +35,49 @@
                     <li>Prompt Used: I am working on a simple drawing web application for pedagogical purposes as a final project in a college class. I want users to be able to save their drwaings to the server to view in their gallery. Based on my current code, please help me troubleshoot why the javascript canvas is not saving as a PNG to the user's folder.</li>
                     <ul>
                         <li>(Modified output to get what I currently have, the output from Gemini helped me figure out to use form submit in order to save the image in a simple way. I already had a basic version using the canvas saving sources listed above)</li>
+                        <li>Original Output:</li>
+                        <ul>
+                            <li> <pre>
+Javascript: // Save drawing to the user's folder
+document.getElementById('saveBtn').addEventListener('click', () => {
+
+    // Convert the canvas drawing into a PNG image
+    const imageData = canvas.toDataURL('image/png');
+
+    // Put the image data into our hidden form input
+    document.getElementById('imageInput').value = imageData;
+
+    // Submit the form to our PHP file
+    document.getElementById('saveForm').submit();
+
+});
+                            </pre>
+                        </li>
+                        <li>
+                            <pre>
+!-- Form that sends the drawing to PHP --
+                            form id="saveForm" action="./php/saveDrawing.php" method="POST"
+
+    !-- Hidden input that will hold the actual image data --
+    input type="hidden" name="image" id="imageInput"
+
+/form>
+                            </pre>
+                        </li>
+                        <li>
+                            <pre>
+// Give the drawing a unique filename
+$fileName = $userFolder . "/drawing_" . time() . ".png";
+
+// Save the image inside the user's folder
+file_put_contents($fileName, $imageData);
+
+// Return the user to the gallery
+header("Location: ../main.html.php");
+exit;
+                            </pre>
+                        </li>
+                        </ul>
                     </ul>
                 </ul>
         </ul>
